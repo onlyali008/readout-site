@@ -139,8 +139,7 @@ footer p{margin:0}
       Readout
     </a>
     <div class="links"><a href="#listen">Listen</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-    <!-- STORE LINK: replace href="#pricing" with your Gumroad or Etsy product link -->
-    <a class="btn primary" href="#pricing">Buy for $10</a>
+    <a class="btn primary" href="#pricing" data-buy data-soon="Coming soon">Buy for $10</a>
   </div>
 </nav>
 
@@ -150,9 +149,8 @@ footer p{margin:0}
       <h1>Your textbook, read aloud. Offline.</h1>
       <p class="lead">Readout reads your PDFs to you in a natural voice, right on your Windows computer. It skips the headers, page numbers and footnotes, says units and chemical formulas the way your professor would, and turns whole books into chapter MP3s for your phone.</p>
       <div class="row">
-        <!-- STORE LINK: replace both hrefs below -->
-        <a class="btn primary" href="#pricing">Buy Readout, $10 once</a>
-        <a class="btn ghost" href="#pricing">Try the free version</a>
+        <a class="btn primary" href="#pricing" data-buy data-soon="Coming soon, $10 once">Buy Readout, $10 once</a>
+        <a class="btn ghost" href="#pricing" data-buy data-soon="Free version coming soon">Try the free version</a>
       </div>
       <small>Windows 10 and 11. No account, no subscription. Works offline.</small>
     </div>
@@ -217,6 +215,7 @@ footer p{margin:0}
   <div class="wrap">
     <h2>Pay once. Keep it.</h2>
     <p style="color:var(--soft)">No subscription. Try the free version first, then unlock everything with a licence key.</p>
+    <p class="soon-note" style="font-weight:600">Readout isn't on sale yet. It's coming soon.</p>
     <div class="plans">
       <div class="plan">
         <h3>Free version</h3>
@@ -227,8 +226,7 @@ footer p{margin:0}
           <li>All 28 voices and every speed</li>
           <li>Same clean reading as the full app</li>
         </ul>
-        <!-- STORE LINK: free download -->
-        <a class="btn" href="#pricing">Download free</a>
+        <a class="btn" href="#pricing" data-buy data-soon="Coming soon">Download free</a>
       </div>
       <div class="plan full">
         <h3>Readout</h3>
@@ -239,8 +237,7 @@ footer p{margin:0}
           <li>Key checked online once, then offline for good</li>
           <li>Use it on the computers you use yourself</li>
         </ul>
-        <!-- STORE LINK: paid product -->
-        <a class="btn dark" href="#pricing">Buy Readout</a>
+        <a class="btn dark" href="#pricing" data-buy data-soon="Coming soon">Buy Readout</a>
       </div>
     </div>
   </div>
@@ -305,6 +302,19 @@ footer p{margin:0}
   ];
   document.getElementById('qs').innerHTML=qs.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 }
+</script>
+<script>
+// Store switch. While SELLING is false every buy button says "Coming soon"
+// and stays on this page. To start selling: publish the Gumroad product,
+// then set SELLING to true. Both buttons go to the same Gumroad page; the
+// free version is the same download, unlocked later with a key.
+const SELLING = false;
+const STORE_URL = 'https://alialghamdi6.gumroad.com/l/cisknw';
+document.querySelectorAll('[data-buy]').forEach((a) => {
+  if (SELLING) { a.href = STORE_URL; a.rel = 'noopener'; }
+  else { a.textContent = a.dataset.soon; a.setAttribute('aria-disabled', 'true'); }
+});
+document.querySelectorAll('.soon-note').forEach((n) => { n.hidden = SELLING; });
 </script>
 </body>
 </html>
