@@ -154,7 +154,7 @@ footer p{margin:0}
         <a class="btn primary" href="#pricing">Buy Readout, $10 once</a>
         <a class="btn ghost" href="#pricing">Try the free version</a>
       </div>
-      <small>Windows 10 and 11. No account, no subscription, no internet needed.</small>
+      <small>Windows 10 and 11. No account, no subscription. Works offline.</small>
     </div>
 
     <div class="stage" aria-label="Example textbook page showing what Readout skips and how it reads">
@@ -236,7 +236,7 @@ footer p{margin:0}
         <ul>
           <li>Every page of every PDF</li>
           <li>Whole books to chapter MP3s, with pause and resume</li>
-          <li>Licence key works offline, forever</li>
+          <li>Key checked online once, then offline for good</li>
           <li>Use it on the computers you use yourself</li>
         </ul>
         <!-- STORE LINK: paid product -->
@@ -287,18 +287,18 @@ footer p{margin:0}
     ['flask','Says science properly','Units, ranges, powers of ten, Greek letters and common salts and ions, read the way a person would say them.'],
     ['voice','28 natural voices','American and British, women and men, with a preview button. Speed from 0.8x to 1.5x, and Readout remembers your pick.'],
     ['mp3','Chapter MP3s','One file per chapter, tagged and numbered so phones and car stereos play them in order. Runs in the background, with pause and resume.'],
-    ['lock','Private and offline','Your PDFs never leave your computer. Readout makes no internet connections at all, so it works on a plane or in the library basement.'],
+    ['lock','Private and offline','Your PDFs never leave your computer. Reading and audio happen on your own computer, so it works on a plane or in the library basement.'],
     ['key','Pay once','$10, a licence key, and it is yours. No account to make and nothing to renew.']
   ];
   document.getElementById('feats').innerHTML=feats.map(([k,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
 
   const qs=[
-    ['Does it need the internet?','No. Once installed, Readout works fully offline. The voice runs on your own computer, and your PDFs and audio are never uploaded anywhere.'],
+    ['Does it need the internet?','Only once, to check your licence key. After that Readout works fully offline. The voice runs on your own computer, and your PDFs and audio are never uploaded anywhere.'],
     ['What computer do I need?','Windows 10 or 11, 64-bit. The voice uses about 1.3 GB of memory while it speaks, so 8 GB of RAM is comfortable. Mac is not available yet.'],
     ['Which PDFs work?','Any PDF with real, selectable text. Scanned pages are pictures of text, so they need to go through OCR first. Two-column papers usually read in the right order, and tables and equations drawn as images are read plainly or left out.'],
     ['What does the free version include?','Everything, for pages 1 to 10 of any PDF, plus the first chapter as an MP3. Paste in a licence key and the rest unlocks straight away, even partway through an export.'],
     ['How long does exporting a whole book take?','It depends on your computer. On our test machine Readout made speech about three times faster than real time. It runs in the background, keeps the computer awake and shows a time estimate. You can pause, close the app and carry on later.'],
-    ['How does the licence key work?','You get a key when you buy. Type it into Readout once and it is checked offline. Use it on the computers you use yourself, and please do not share it.'],
+    ['How does the licence key work?','You get a key when you buy. Paste it into Readout once while you are online, and Gumroad confirms it. From then on it works offline. Use it on up to five computers you use yourself, and please do not share it.'],
     ['Windows says “Windows protected your PC”. Is that normal?','Yes, for new apps from small developers. Click “More info”, then “Run anyway”.'],
     ['Can I share the MP3s I make?','The audio is yours to listen to, but the book\'s copyright still applies, so keep audio made from textbooks for your own use.'],
     ['What about refunds?','Refunds follow the policy of the store where you bought Readout.']
