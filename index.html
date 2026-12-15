@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readout website</title>
+<meta name="claude:search" content="A one-page marketing website for Readout, an offline Windows app that reads PDF pages and textbooks aloud and turns them into chapter MP3s. Visitors see an illustrated textbook page showing what gets skipped and how science is said, play a sample recording, compare the free and paid versions and read an FAQ. Deep blue and white, like a product landing page.">
+<meta name="description" content="Readout reads your PDFs and textbooks aloud on your own computer. Skips headers and footnotes, says units and chemical formulas properly, exports chapter MP3s. Offline, pay once.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1322);--ink:light-dark(#0f1a2a,#e8eef7);--soft:light-dark(#4a5a70,#a9b6c8);
+--blue:#1f4e8c;--deep:light-dark(#163d70,#10294d);--mist:light-dark(#eef3fa,#121d31);--line:light-dark(#d9e1ec,#24324a);
+--hi:#ffd84d;--link:light-dark(#1f4e8c,#8fb7ec);--paper:#fffdf7;--pink:light-dark(#c0392b,#ff8f80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.primary{background:#fff;color:var(--blue)}
+.ghost{border-color:#ffffff88;color:#fff}
+.dark{background:var(--blue);color:#fff}
+.todo{outline:2px dashed var(--pink);outline-offset:2px;border-radius:4px;padding:0 4px;color:var(--pink)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding-block:10px;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px Figtree,sans-serif;text-decoration:none;margin-right:auto}
+.brand svg{width:34px;height:34px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.88;font-size:15px}
+nav .links a:hover{opacity:1;text-decoration:underline}
+nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:700px){nav .links{display:none}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#dbe6f5;max-width:34em}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.hero small{color:#b8c9e2;font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* illustrated page */
+.stage{position:relative;padding:18px 54px 18px 0}
+.page{position:relative;background:var(--paper);color:#1d2430;border-radius:6px;padding:26px 28px 22px;font:15px/1.62 Literata,Georgia,serif;box-shadow:0 1px 0 #0001,18px 22px 0 #0a1f3d55;transform:rotate(-1.2deg)}
+.page::after{content:"";position:absolute;inset:0 0 0 auto;width:14px;background:linear-gradient(90deg,#0000,#00000012);border-radius:0 6px 6px 0}
+.page h4{font:600 20px Literata,Georgia,serif;margin:6px 0 8px}
+.page p{margin:0 0 10px}
+.page ul{margin:0 0 10px;padding-left:20px}
+.skip{position:relative;color:#9aa3ae;text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.tag{display:inline-block;font:600 11.5px/1 Inter,sans-serif;color:#fff;background:#c0392b;border-radius:4px;padding:3px 6px;margin-left:6px;vertical-align:2px;text-decoration:none}
+.say{background:linear-gradient(transparent 12%,var(--hi) 12%,var(--hi) 92%,transparent 92%);padding:0 2px}
+.cap{display:block;width:fit-content;font:500 13px/1.35 Inter,sans-serif;color:#0f3a6e;background:#e6eefb;border-left:3px solid var(--blue);padding:4px 8px;margin:4px 0 2px;border-radius:0 4px 4px 0}
+.edge{display:flex;justify-content:space-between;font-size:13px;margin-top:6px}
+.fn{font-size:12.5px;line-height:1.5;border-top:1px solid #d7d2c4;padding-top:6px;margin-top:6px}
+.waves{position:absolute;right:0;top:38%;width:64px;height:130px}
+.waves path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){.waves path{animation:pulse 1.8s ease-in-out infinite}.waves path+path{animation-delay:.3s}}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:480px){.stage{padding-right:30px}.page{padding:20px 18px;font-size:14px}.waves{width:40px}}
+
+/* listen */
+.listen{background:var(--mist)}
+.listen .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.listen .wrap{grid-template-columns:minmax(0,1fr)}}
+.player{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:10px}
+.player b{display:block;font:700 17px Figtree,sans-serif}
+.player span{color:var(--soft);font-size:14px}
+audio{width:100%;margin-top:12px}
+.pairs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pairs li{display:grid;grid-template-columns:minmax(0,.8fr) 22px minmax(0,1.4fr);gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.pairs .w{font:600 16px Literata,Georgia,serif}
+.pairs .a{color:var(--link);font-weight:700}
+.pairs .s{color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:28px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.feat{border-top:3px solid var(--link);padding-top:16px}
+.feat svg{width:40px;height:40px;margin-bottom:8px;color:var(--link)}
+.feat p{color:var(--soft);margin:0}
+
+/* steps */
+.how{background:var(--blue);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue);font:800 20px Figtree,sans-serif;margin-bottom:12px}
+.steps p{color:#dbe6f5;margin:0}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:28px;max-width:900px}
+@media(max-width:700px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.plan.full{border:2px solid var(--blue);background:var(--mist)}
+.price{font:800 48px/1 Figtree,sans-serif;margin:8px 0 4px}
+.price small{font:500 16px Inter,sans-serif;color:var(--soft)}
+.plan ul{padding-left:20px;margin:14px 0 22px;flex:1}
+.plan li{margin-bottom:6px}
+.plan .btn{align-self:flex-start}
+.plan:not(.full) .btn{border-color:var(--link);color:var(--ink)}
+.plan.full{border-color:var(--link)}
+
+/* faq */
+.faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font:700 18px Figtree,sans-serif;padding:14px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--soft)}
+
+footer{background:var(--deep);color:#dbe6f5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .todo{color:#ffb3a8;outline-color:#ffb3a8}
+footer p{margin:0}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Readout home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#fff"/><rect x="15" y="12" width="27" height="40" rx="3" fill="#1f4e8c"/><g fill="#fff"><rect x="19" y="19" width="19" height="2.6"/><rect x="19" y="25" width="19" height="2.6"/><rect x="19" y="31" width="14" height="2.6"/><rect x="19" y="37" width="16" height="2.6"/></g><g fill="none" stroke="#1f4e8c" stroke-width="3.4" stroke-linecap="round"><path d="M48 24c3 4 3 12 0 16"/><path d="M54 19c5 7 5 19 0 26"/></g></svg>
+      Readout
+    </a>
+    <div class="links"><a href="#listen">Listen</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <!-- STORE LINK: replace href="#pricing" with your Gumroad or Etsy product link -->
+    <a class="btn primary" href="#pricing">Buy for $10</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Your textbook, read aloud. Offline.</h1>
+      <p class="lead">Readout reads your PDFs to you in a natural voice, right on your Windows computer. It skips the headers, page numbers and footnotes, says units and chemical formulas the way your professor would, and turns whole books into chapter MP3s for your phone.</p>
+      <div class="row">
+        <!-- STORE LINK: replace both hrefs below -->
+        <a class="btn primary" href="#pricing">Buy Readout, $10 once</a>
+        <a class="btn ghost" href="#pricing">Try the free version</a>
+      </div>
+      <small>Windows 10 and 11. No account, no subscription, no internet needed.</small>
+    </div>
+
+    <div class="stage" aria-label="Example textbook page showing what Readout skips and how it reads">
+      <div class="page">
+        <div class="edge"><span class="skip">Introduction to Cell Biology<span class="tag">skipped</span></span></div>
+        <h4>Chapter 2: Measuring Cells</h4>
+        <p>Cell biologists rarely work with whole grams of anything. A typical culture holds about <span class="say">1.5 × 10<sup>6</sup> cells/mL</span>
+          <span class="cap">“1.5 times ten to the power of 6 cells per millilitre”</span>
+          and the proteins inside are measured in micrograms.<sup class="skip">1</sup> Most buffers are made at 50 mM Tris-HCl, pH 7.4, with <span class="say">150 mM NaCl</span>
+          <span class="cap">“150 millimolar sodium chloride”</span>
+          and kept at <span class="say">4 °C</span> until use.<sup class="skip">2,3</sup></p>
+        <ul><li>Calcium ions (<span class="say">Ca<sup>2+</sup></span>) at 2 mM <span class="cap">“calcium two plus”</span></li></ul>
+        <div class="fn skip">1 One microgram is a millionth of a gram.<span class="tag">footnote skipped</span></div>
+        <div class="edge"><span class="skip">Page 1 of 4<span class="tag">skipped</span></span><span class="skip">25</span></div>
+      </div>
+      <svg class="waves" viewBox="0 0 64 130" aria-hidden="true"><path d="M10 35c12 16 12 44 0 60"/><path d="M34 12c24 30 24 76 0 106"/></svg>
+    </div>
+  </div>
+</header>
+
+<section class="listen band" id="listen">
+  <div class="wrap">
+    <div>
+      <h2>Hear the page above</h2>
+      <p>This is the exact page in the picture, exported by Readout as an MP3 with the default voice, Heart. Notice what it leaves out, and how it says the science.</p>
+      <div class="player">
+        <b>Chapter 2: Measuring Cells</b>
+        <span>Voice: Heart, normal speed, 1 min 24 s</span>
+        <audio controls preload="none" src="sample-heart.mp3">Your browser can't play this sample.</audio>
+      </div>
+    </div>
+    <div>
+      <h3>Written on the page, said out loud</h3>
+      <ul class="pairs" id="pairs"></ul>
+      <p class="note">Plain text-to-speech tools read “mL” as “em ell” and NaCl letter by letter. Readout knows the units and common salts and ions you meet in biology and chemistry.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Built for heavy reading</h2>
+    <p style="color:var(--soft);max-width:40em">For students with a stack of chapters, researchers with papers to get through, and anyone who listens better than they skim.</p>
+    <div class="grid" id="feats"></div>
+  </div>
+</section>
+
+<section class="how band">
+  <div class="wrap">
+    <h2>Three steps, no setup</h2>
+    <div class="steps">
+      <div><h3>Open a PDF</h3><p>Any PDF with selectable text: textbooks, lecture notes, papers, novels.</p></div>
+      <div><h3>Press play</h3><p>Pick a voice and a speed. Readout starts talking within a second or two and shows what it skipped.</p></div>
+      <div><h3>Take it with you</h3><p>Export the whole book as chapter MP3s, then listen on the bus, at the gym or on a walk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Pay once. Keep it.</h2>
+    <p style="color:var(--soft)">No subscription. Try the free version first, then unlock everything with a licence key.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free version</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>Reads pages 1 to 10 of any PDF</li>
+          <li>Exports the first chapter as an MP3</li>
+          <li>All 28 voices and every speed</li>
+          <li>Same clean reading as the full app</li>
+        </ul>
+        <!-- STORE LINK: free download -->
+        <a class="btn" href="#pricing">Download free</a>
+      </div>
+      <div class="plan full">
+        <h3>Readout</h3>
+        <div class="price">$10 <small>one time</small></div>
+        <ul>
+          <li>Every page of every PDF</li>
+          <li>Whole books to chapter MP3s, with pause and resume</li>
+          <li>Licence key works offline, forever</li>
+          <li>Use it on the computers you use yourself</li>
+        </ul>
+        <!-- STORE LINK: paid product -->
+        <a class="btn dark" href="#pricing">Buy Readout</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq" style="background:var(--mist)">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div id="qs"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <p>© 2026 Readout, by Ali Alghamdi</p>
+    <p>Questions or refunds: <a href="mailto:dab3at1ng4me@hotmail.com">dab3at1ng4me@hotmail.com</a></p>
+    <p>Readout includes open-source parts. Licences are listed in the app's About screen.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pairs=[
+    ['5 mL','5 millilitres'],
+    ['2 mg/mL','2 milligrams per millilitre'],
+    ['37 °C','37 degrees Celsius'],
+    ['2 M NaCl','2 molar sodium chloride'],
+    ['30-40 °C','30 to 40 degrees Celsius'],
+    ['(Smith et al., 2019)','left out, so the sentence flows']
+  ];
+  document.getElementById('pairs').innerHTML=pairs.map(([w,s],i)=>`<li><span class="w">${esc(w)}</span><span aria-hidden="true">→</span><span class="${i===5?'s':'a'}">${esc(s)}</span></li>`).join('');
+
+  const ic={
+    skip:'<rect x="8" y="4" width="24" height="32" rx="3"/><path d="M13 10h14M13 30h14" stroke-dasharray="3 3"/><path d="M13 16h14M13 21h14M13 26h9"/>',
+    flask:'<path d="M16 4h8M18 4v10L9 32a3 3 0 0 0 3 4h16a3 3 0 0 0 3-4l-9-18V4"/><path d="M12 26h16"/>',
+    voice:'<rect x="15" y="4" width="10" height="18" rx="5"/><path d="M9 18a11 11 0 0 0 22 0M20 29v7M14 36h12"/>',
+    mp3:'<path d="M15 30V8l18-4v22"/><circle cx="11" cy="30" r="4"/><circle cx="29" cy="26" r="4"/>',
+    lock:'<rect x="8" y="17" width="24" height="18" rx="3"/><path d="M13 17v-5a7 7 0 0 1 14 0v5M20 24v5"/>',
+    key:'<circle cx="13" cy="20" r="7"/><path d="M20 20h16M30 20v6M35 20v4"/>'
+  };
+  const feats=[
+    ['skip','Skips the clutter','Running headers, page numbers, footnotes and citation marks are left out, and the status bar tells you what it skipped.'],
+    ['flask','Says science properly','Units, ranges, powers of ten, Greek letters and common salts and ions, read the way a person would say them.'],
+    ['voice','28 natural voices','American and British, women and men, with a preview button. Speed from 0.8x to 1.5x, and Readout remembers your pick.'],
+    ['mp3','Chapter MP3s','One file per chapter, tagged and numbered so phones and car stereos play them in order. Runs in the background, with pause and resume.'],
+    ['lock','Private and offline','Your PDFs never leave your computer. Readout makes no internet connections at all, so it works on a plane or in the library basement.'],
+    ['key','Pay once','$10, a licence key, and it is yours. No account to make and nothing to renew.']
+  ];
+  document.getElementById('feats').innerHTML=feats.map(([k,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+  const qs=[
+    ['Does it need the internet?','No. Once installed, Readout works fully offline. The voice runs on your own computer, and your PDFs and audio are never uploaded anywhere.'],
+    ['What computer do I need?','Windows 10 or 11, 64-bit. The voice uses about 1.3 GB of memory while it speaks, so 8 GB of RAM is comfortable. Mac is not available yet.'],
+    ['Which PDFs work?','Any PDF with real, selectable text. Scanned pages are pictures of text, so they need to go through OCR first. Two-column papers usually read in the right order, and tables and equations drawn as images are read plainly or left out.'],
+    ['What does the free version include?','Everything, for pages 1 to 10 of any PDF, plus the first chapter as an MP3. Paste in a licence key and the rest unlocks straight away, even partway through an export.'],
+    ['How long does exporting a whole book take?','It depends on your computer. On our test machine Readout made speech about three times faster than real time. It runs in the background, keeps the computer awake and shows a time estimate. You can pause, close the app and carry on later.'],
+    ['How does the licence key work?','You get a key when you buy. Type it into Readout once and it is checked offline. Use it on the computers you use yourself, and please do not share it.'],
+    ['Windows says “Windows protected your PC”. Is that normal?','Yes, for new apps from small developers. Click “More info”, then “Run anyway”.'],
+    ['Can I share the MP3s I make?','The audio is yours to listen to, but the book\'s copyright still applies, so keep audio made from textbooks for your own use.'],
+    ['What about refunds?','Refunds follow the policy of the store where you bought Readout.']
+  ];
+  document.getElementById('qs').innerHTML=qs.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
