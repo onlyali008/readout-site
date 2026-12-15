@@ -308,7 +308,7 @@ footer p{margin:0}
 // and stays on this page. To start selling: publish the Gumroad product,
 // then set SELLING to true. Both buttons go to the same Gumroad page; the
 // free version is the same download, unlocked later with a key.
-const SELLING = false;
+const SELLING = true;
 const STORE_URL = 'https://alialghamdi6.gumroad.com/l/cisknw';
 document.querySelectorAll('[data-buy]').forEach((a) => {
   if (SELLING) { a.href = STORE_URL; a.rel = 'noopener'; }
